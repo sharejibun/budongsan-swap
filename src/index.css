@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  --color-paper: #f5f3ee;
+  --color-line: #e2ded5;
+  --color-ink-50: #eef1f5;
+  --color-ink-100: #dce2ea;
+  --color-ink-300: #9aa8ba;
+  --color-ink-500: #5b6b80;
+  --color-ink-700: #2f425c;
+  --color-ink-800: #21334c;
+  --color-ink-900: #17263c;
+  --color-have-50: #eaf5ef;
+  --color-have-200: #b9dfcb;
+  --color-have-400: #5fc79c;
+  --color-have-700: #146b4a;
+  --color-want-50: #fdf4e3;
+  --color-want-200: #f2d8a5;
+  --color-want-400: #f0b65a;
+  --color-want-700: #8a5208;
+  --color-danger: #b3352b;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-have-700) 55%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .control {
+    @apply h-12 w-full min-w-0 rounded-xl border border-line bg-white px-3.5 text-base text-ink-900 transition-colors placeholder:text-ink-300 hover:border-ink-300 aria-invalid:border-danger;
+  }
+  textarea.control {
+    @apply h-auto min-h-24 py-3 leading-relaxed;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 font-semibold text-white transition hover:bg-ink-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold text-ink-800 transition hover:border-ink-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55;
+  }
+}
